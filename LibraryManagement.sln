@@ -1,0 +1,28 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Library.API", "Library.API\Library.API.csproj", "{6C74687C-CBDB-489B-A1D0-6511CB3788DA}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CORE", "CORE\CORE.csproj", "{BECFD938-D11C-479F-85A4-6122C7DCCF16}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Library.APP", "Library.APP\Library.APP.csproj", "{AD532969-EA3D-46D3-8C31-512A7E358DBC}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{6C74687C-CBDB-489B-A1D0-6511CB3788DA}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{6C74687C-CBDB-489B-A1D0-6511CB3788DA}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{6C74687C-CBDB-489B-A1D0-6511CB3788DA}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{6C74687C-CBDB-489B-A1D0-6511CB3788DA}.Release|Any CPU.Build.0 = Release|Any CPU
+		{BECFD938-D11C-479F-85A4-6122C7DCCF16}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{BECFD938-D11C-479F-85A4-6122C7DCCF16}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{BECFD938-D11C-479F-85A4-6122C7DCCF16}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{BECFD938-D11C-479F-85A4-6122C7DCCF16}.Release|Any CPU.Build.0 = Release|Any CPU
+		{AD532969-EA3D-46D3-8C31-512A7E358DBC}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{AD532969-EA3D-46D3-8C31-512A7E358DBC}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{AD532969-EA3D-46D3-8C31-512A7E358DBC}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{AD532969-EA3D-46D3-8C31-512A7E358DBC}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+EndGlobal
