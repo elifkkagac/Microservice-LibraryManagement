@@ -5,4 +5,11 @@
 <PackageReference Include="Microsoft.AspNetCore.Authentication.JwtBearer" Version="8.0.34"/>
 <PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="8.0.34"><PrivateAssets>all</PrivateAssets><IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets></PackageReference>
 <PackageReference Include="Swashbuckle.AspNetCore" Version="6.6.2"/>
-</ItemGroup></Project>
+</ItemGroup>
+  <ItemGroup>
+    <!-- Scaffold templates are generator inputs, never runtime Razor views. -->
+    <Content Remove="Templates/**/*.cshtml" />
+    <RazorGenerate Remove="Templates/**/*.cshtml" />
+    <None Include="Templates/**/*.cshtml" />
+  </ItemGroup>
+</Project>

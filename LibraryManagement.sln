@@ -6,12 +6,30 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CORE", "CORE\CORE.csproj", 
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Library.APP", "Library.APP\Library.APP.csproj", "{AD532969-EA3D-46D3-8C31-512A7E358DBC}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Users.APP", "Users.APP\Users.APP.csproj", "{C218231E-716A-4DB8-ACD1-786CD45F9B42}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Users.API", "Users.API\Users.API.csproj", "{E590AC18-36F7-4C35-B237-4F263D57F8DA}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Gateway.API", "Gateway.API\Gateway.API.csproj", "{307D0B9F-F70A-410D-8A4B-56AB46FC4546}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
 		Release|Any CPU = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{307D0B9F-F70A-410D-8A4B-56AB46FC4546}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{307D0B9F-F70A-410D-8A4B-56AB46FC4546}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{307D0B9F-F70A-410D-8A4B-56AB46FC4546}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{307D0B9F-F70A-410D-8A4B-56AB46FC4546}.Release|Any CPU.Build.0 = Release|Any CPU
+		{E590AC18-36F7-4C35-B237-4F263D57F8DA}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{E590AC18-36F7-4C35-B237-4F263D57F8DA}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{E590AC18-36F7-4C35-B237-4F263D57F8DA}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{E590AC18-36F7-4C35-B237-4F263D57F8DA}.Release|Any CPU.Build.0 = Release|Any CPU
+		{C218231E-716A-4DB8-ACD1-786CD45F9B42}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{C218231E-716A-4DB8-ACD1-786CD45F9B42}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{C218231E-716A-4DB8-ACD1-786CD45F9B42}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{C218231E-716A-4DB8-ACD1-786CD45F9B42}.Release|Any CPU.Build.0 = Release|Any CPU
 		{6C74687C-CBDB-489B-A1D0-6511CB3788DA}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
 		{6C74687C-CBDB-489B-A1D0-6511CB3788DA}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{6C74687C-CBDB-489B-A1D0-6511CB3788DA}.Release|Any CPU.ActiveCfg = Release|Any CPU
