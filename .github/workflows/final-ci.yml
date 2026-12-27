@@ -53,4 +53,5 @@ jobs:
           curl --fail --silent --show-error -H 'Content-Type: application/json' -d '{"userName":"studenttest","password":"Test12345!"}' http://127.0.0.1:5253/api/users/register -o /tmp/register.json
           curl --fail --silent --show-error -H 'Content-Type: application/json' -d '{"userName":"studenttest","password":"Test12345!"}' http://127.0.0.1:5253/api/Token -o /tmp/token.json
           python3 -c 'import json; j=json.load(open("/tmp/token.json")); assert j.get("jwt") or j.get("Jwt"); assert j.get("refreshToken") or j.get("RefreshToken")'
-          echo 'Microservices build, migrations, JWT login, protected GET and Gateway: PASS'
+          python3 .github/tests/ms_test.py
+          echo 'Microservices end-to-end JWT, refresh, authorization and Gateway: PASS'
