@@ -10,7 +10,7 @@ def req(base,path,method='GET',data=None,jwt=None):
     except urllib.error.HTTPError as e:return e.code,e.read().decode(errors='replace')
 def expect(code,actual,label):assert code==actual,(label,'expected',code,'got',actual)
 user={'userName':'ms_final_test','password':'Test12345!'}
-expect(200,req(GATE,'/api/books')[0],'anonymous gateway books')
+expect(204,req(GATE,'/api/books')[0],'anonymous gateway books (empty database)')
 expect(401,req(BOOKS,'/api/books/1')[0],'protected GET')
 expect(401,req(GATE,'/api/books/1')[0],'protected gateway GET')
 expect(200,req(GATE,'/api/users/register','POST',user)[0],'gateway register')
