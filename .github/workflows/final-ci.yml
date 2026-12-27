@@ -2,8 +2,10 @@ name: Final Phase - Microservices CI
 on:
   push:
     branches:
-      - 'ci-final-check-*'
+      - 'ci-final-release-*'
   workflow_dispatch:
+permissions:
+  contents: write
 jobs:
   build-and-smoke:
     runs-on: ubuntu-latest
@@ -17,20 +19,27 @@ jobs:
           dotnet-version: '8.0.x'
       - name: Add final projects to solution, restore and build
         run: |
-          dotnet sln LibraryManagement.sln add Users.APP/Users.APP.csproj Users.API/Users.API.csproj Gateway.API/Gateway.API.csproj
           dotnet restore LibraryManagement.sln
           dotnet build LibraryManagement.sln -c Release --no-restore
-      - name: Install EF CLI and create test databases
+      - name: Generate, commit, and verify Users EF migration
         env:
           ConnectionStrings__UsersDb: Data Source=ci-users.db
           ConnectionStrings__LibraryDb: Data Source=ci-library.db
         run: |
+          set -euo pipefail
           dotnet tool install --global dotnet-ef --version 8.0.34
           export PATH="$HOME/.dotnet/tools:$PATH"
-          export LIBRARY_JWT_KEY="${LIBRARY_JWT_KEY:-$(openssl rand -hex 32)}"
-          dotnet ef migrations add CI_Users --project Users.APP --startup-project Users.API --output-dir Migrations
+          export LIBRARY_JWT_KEY="$(openssl rand -hex 32)"
+          dotnet ef migrations add FinalUsers --project Users.APP --startup-project Users.API --output-dir Migrations
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add Users.APP/Migrations
+          git commit -m 'Include final Users EF migration'
+          git push origin "HEAD:${GITHUB_REF_NAME}"
+          rm -f ci-users.db ci-library.db
           dotnet ef database update --project Users.APP --startup-project Users.API
           dotnet ef database update --project Library.APP --startup-project Library.API
+          dotnet build LibraryManagement.sln -c Release --no-restore
       - name: Smoke test Users API, Library API and Ocelot Gateway
         env:
           ASPNETCORE_ENVIRONMENT: Development
