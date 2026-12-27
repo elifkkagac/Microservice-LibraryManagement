@@ -1,0 +1,33 @@
+CTIS465 MICROSERVICES FINAL - Lecture-style patch
+
+1. In Rider open the existing Microservice-LibraryManagement SOLUTION folder.
+2. git switch -c final-phase
+3. Unzip LibraryMicroservices_Final_LectureStyle.zip into solution folder, overwriting files.
+4. dotnet sln add Users.APP/Users.APP.csproj Users.API/Users.API.csproj Gateway.API/Gateway.API.csproj
+5. Add final-local.env and .runlogs/ to .gitignore.
+6. Set a local secret (do NOT commit):
+   echo "export LIBRARY_JWT_KEY=$(openssl rand -hex 32)" > final-local.env
+   source final-local.env
+7. dotnet build
+8. dotnet ef migrations add v1 --project Users.APP --startup-project Users.API
+   dotnet ef database update --project Users.APP --startup-project Users.API
+9. bash run-all-final.sh
+10. User API http://localhost:5253/swagger
+    POST /api/users/register {"userName":"student","password":"choose-a-long-password"}
+    POST /api/Token with the same credentials, obtain JWT and Refresh Token.
+    POST /api/RefreshToken with {"jwt":"Bearer ...","refreshToken":"..."}.
+11. Library API http://localhost:5252/swagger
+    GET /api/Books is anonymous; GET /api/Books/{id} requires authentication.
+    POST/PUT/DELETE require Admin.
+12. Gateway http://localhost:5254/api/books and http://localhost:5254/api/token
+    should route to Library API and Users API respectively.
+13. To make a registered account Admin, stop servers and run:
+    source final-local.env
+    LIBRARY_ADMIN_USER=student dotnet run --project Users.API -- --make-admin
+14. Restart services, get fresh token after role update and test Admin CRUD.
+15. Commit/push only after build and API + gateway tests.
+
+Teacher reference: GamesMicroservices Users.APP/Users.API MediatR token & refresh handlers,
+Role/Status/User/UserRole entities, JWT Bearer, [Authorize], Ocelot Gateway.API.
+Ph1 Book/Author/Category CRUD handlers remain unchanged; authorization only added on API controllers.
+Passwords use hashes rather than the lecture's plain-text example; secret stays in an env var.

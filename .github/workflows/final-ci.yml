@@ -1,0 +1,56 @@
+name: Final Phase - Microservices CI
+on:
+  push:
+    branches:
+      - 'ci-final-check-*'
+  workflow_dispatch:
+jobs:
+  build-and-smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - name: Checkout test branch
+        uses: actions/checkout@v4
+      - name: Install .NET 8 SDK
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+      - name: Add final projects to solution, restore and build
+        run: |
+          dotnet sln LibraryManagement.sln add Users.APP/Users.APP.csproj Users.API/Users.API.csproj Gateway.API/Gateway.API.csproj
+          dotnet restore LibraryManagement.sln
+          dotnet build LibraryManagement.sln -c Release --no-restore
+      - name: Install EF CLI and create test databases
+        env:
+          ConnectionStrings__UsersDb: Data Source=ci-users.db
+          ConnectionStrings__LibraryDb: Data Source=ci-library.db
+        run: |
+          dotnet tool install --global dotnet-ef --version 8.0.34
+          export PATH="$HOME/.dotnet/tools:$PATH"
+          export LIBRARY_JWT_KEY="${LIBRARY_JWT_KEY:-$(openssl rand -hex 32)}"
+          dotnet ef migrations add CI_Users --project Users.APP --startup-project Users.API --output-dir Migrations
+          dotnet ef database update --project Users.APP --startup-project Users.API
+          dotnet ef database update --project Library.APP --startup-project Library.API
+      - name: Smoke test Users API, Library API and Ocelot Gateway
+        env:
+          ASPNETCORE_ENVIRONMENT: Development
+          ConnectionStrings__UsersDb: Data Source=ci-users.db
+          ConnectionStrings__LibraryDb: Data Source=ci-library.db
+        run: |
+          set -euo pipefail
+          export LIBRARY_JWT_KEY="$(openssl rand -hex 32)"
+          dotnet run --no-build -c Release --project Library.API --no-launch-profile --urls http://127.0.0.1:5252 > /tmp/library.log 2>&1 & L=$!
+          dotnet run --no-build -c Release --project Users.API --no-launch-profile --urls http://127.0.0.1:5253 > /tmp/users.log 2>&1 & U=$!
+          dotnet run --no-build -c Release --project Gateway.API --no-launch-profile --urls http://127.0.0.1:5254 > /tmp/gateway.log 2>&1 & G=$!
+          trap 'kill "$L" "$U" "$G" 2>/dev/null || true; echo "Library log:"; cat /tmp/library.log; echo "Users log:"; cat /tmp/users.log; echo "Gateway log:"; cat /tmp/gateway.log' EXIT
+          for i in $(seq 1 45); do
+            if curl -fsS http://127.0.0.1:5253/swagger/index.html -o /dev/null && curl -fsS http://127.0.0.1:5252/swagger/index.html -o /dev/null && curl -fsS http://127.0.0.1:5254/api/books -o /dev/null; then break; fi
+            sleep 1
+          done
+          curl --fail --silent --show-error http://127.0.0.1:5254/api/books -o /dev/null
+          status=$(curl --silent --output /dev/null --write-out '%{http_code}' http://127.0.0.1:5252/api/books/1)
+          test "$status" = '401'
+          curl --fail --silent --show-error -H 'Content-Type: application/json' -d '{"userName":"studenttest","password":"Test12345!"}' http://127.0.0.1:5253/api/users/register -o /tmp/register.json
+          curl --fail --silent --show-error -H 'Content-Type: application/json' -d '{"userName":"studenttest","password":"Test12345!"}' http://127.0.0.1:5253/api/Token -o /tmp/token.json
+          python3 -c 'import json; j=json.load(open("/tmp/token.json")); assert j.get("jwt") or j.get("Jwt"); assert j.get("refreshToken") or j.get("RefreshToken")'
+          echo 'Microservices build, migrations, JWT login, protected GET and Gateway: PASS'
